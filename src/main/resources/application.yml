@@ -1,0 +1,43 @@
+server:
+  port: 8082
+
+spring:
+  profiles:
+    active: ${APP_PROFILE:local}
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/user_service_db
+    username: tcc_user
+    password: tcc_password
+    hikari:
+      minimum-idle: 10
+      maximum-pool-size: 1000
+  sql:
+    init:
+      mode: always
+  jpa:
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          lob:
+            non_contextual_creation: true
+
+  flyway:
+    locations: /db/commons, /db/local
+    clean-disabled: false
+
+springdoc:
+  swagger-ui:
+    path: /swagger
+
+user-service:
+  name: USER-SERVICE
+
+auth-service:
+  url: ${AUTH_SERVICE:http://localhost:8085}
+monitor-service:
+  url: ${MONITOR_SERVICE:http://localhost:8084}
